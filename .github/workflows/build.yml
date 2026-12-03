@@ -34,12 +34,11 @@ jobs:
           mkdir -p package/firmware/wireless-regdb/patches
           cp ../patches/999-unlock-5ghz-full.patch package/firmware/wireless-regdb/patches/
           sed -i 's/CONFIG_ATH_USER_REGD=n/CONFIG_ATH_USER_REGD=y/g' package/kernel/mac80211/ath.mk || true
-          echo "CONFIG_PACKAGE_ATH_USER_REGD=y" >> .config
 
       - name: Configure target (Ubiquiti LiteBeam M5)
         working-directory: openwrt
         run: |
-          cat << 'EOF' >> .config
+          cat << 'EOF' > .config
           CONFIG_TARGET_ath79=y
           CONFIG_TARGET_ath79_generic=y
           CONFIG_TARGET_ath79_generic_DEVICE_ubnt_litebeam-m5=y
@@ -67,4 +66,3 @@ jobs:
         with:
           name: LiteBeam-M5-OpenWrt-Full5GHz
           path: openwrt/bin/targets/ath79/generic/*litebeam-m5*
-          
