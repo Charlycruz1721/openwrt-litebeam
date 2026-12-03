@@ -18,9 +18,10 @@ jobs:
           gcc-multilib g++-multilib gettext git libncurses-dev libssl-dev \
           python3-distutils rsync unzip zlib1g-dev file wget
 
-      - name: Clone OpenWrt source (v23.05.5)
+            - name: Clone OpenWrt source (v23.05.5)
         run: |
           git clone --depth 1 --branch v23.05.5 https://github.com openwrt
+          
 
       - name: Update and install feeds
         working-directory: openwrt
