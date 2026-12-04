@@ -1,0 +1,13 @@
+--- a/drivers/net/wireless/ath/regd.c
++++ b/drivers/net/wireless/ath/regd.c
+@@ -669,8 +669,8 @@
+        if (is_default_regd(reg))
+                return 0;
+ 
+-       wiphy->regulatory_flags |= REGULATORY_STRICT_REG |
+-                                  REGULATORY_CUSTOM_REG;
++       /* wiphy->regulatory_flags |= REGULATORY_STRICT_REG |
++                                  REGULATORY_CUSTOM_REG; */
+ 
+        if (ath_is_world_regd(reg)) {
+                /*
